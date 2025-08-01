@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SI BUNKUS - Dashboard User</title>
+    <link rel="stylesheet" href="style/main.css">
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-content">
+            <div class="logo-header">
+                <div class="logo-icon">♻️</div>
+                <div>
+                    <h1>SI BUNKUS</h1>
+                    <p>Sistem Informasi Bank Sampah</p>
+                </div>
+            </div>
+            <div class="user-info">
+                <div class="user-name" id="userName">Nama User</div>
+                <div class="user-bidang" id="userBidang">Bidang User</div>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Navigation Menu -->
+        <div class="nav-menu">
+            <div class="nav-item active" onclick="showSection('setor')">📦 Setor Sampah</div>
+            <div class="nav-item" onclick="showSection('riwayat')">📋 Riwayat</div>
+            <div class="nav-item" onclick="showSection('rekap')">📊 Rekap</div>
+        </div>
+
+        <!-- Setor Sampah Section -->
+        <div id="setor" class="content-section active">
+            <h2 class="section-title">
+                <div class="section-icon">📦</div>
+                Setor Sampah
+            </h2>
+            
+            <form id="setorForm" action="php/simpan_setor.php" method="POST" enctype="multipart/form-data">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="tanggal">Tanggal</label>
+                        <input type="date" id="tanggal" name="tanggal" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="jenis_sampah">Jenis Sampah</label>
+                        <select id="jenis_sampah" name="jenis_sampah" required>
+                            <option value="">-- Pilih Jenis Sampah --</option>
+                            <option value="Botol Mineral">Botol Mineral</option>
+                            <option value="Gelas Plastik">Gelas Plastik</option>
+                            <option value="Kertas">Kertas</option>
+                            <option value="Kardus">Kardus</option>
+                            <option value="Kaleng">Kaleng</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="berat">Berat Sampah (kg)</label>
+                    <input type="number" id="berat" name="berat" step="0.1" min="0.1" required placeholder="Contoh: 2.5">
+                </div>
+
+                <div class="form-group">
+                    <label for="foto">Foto Sampah</label>
+                    <div class="file-upload">
+                        <input type="file" id="foto" name="foto" accept="image/*" required>
+                        <label for="foto" class="file-upload-label">
+                            📷 Klik disini untuk upload foto sampah<br>
+                            <small>Format: JPG, PNG, maksimal 5MB</small>
+                        </label>
+                    </div>
+                    <div id="imagePreview" class="image-preview"></div>
+                </div>
+
+                <button type="submit" class="submit-btn">💾 Simpan Data Setor</button>
+            </form>
+        </div>
+
+        <!-- Riwayat Section -->
+        <div id="riwayat" class="content-section">
+            <h2 class="section-title">
+                <div class="section-icon">📋</div>
+                Riwayat Setor Sampah
+            </h2>
+            
+            <div class="table-container">
+                <table id="riwayatTable">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Tanggal</th>
+                            <th>Jenis Sampah</th>
+                            <th>Berat (kg)</th>
+                            <th>Poin</th>
+                            <th>Foto</th>
+                        </tr>
+                    </thead>
+                    <tbody id="riwayatData">
+                        <tr>
+                            <td colspan="6" style="text-align: center; color: #666;">Belum ada data setor sampah</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Rekap Section -->
+        <div id="rekap" class="content-section">
+            <h2 class="section-title">
+                <div class="section-icon">📊</div>
+                Rekap Total
+            </h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalBerat">0.0</div>
+                    <div class="stat-label">Total Berat (kg)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalPoin">0.0</div>
+                    <div class="stat-label">Total Poin</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalSetor">0</div>
+                    <div class="stat-label">Total Setor</div>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Jenis Sampah</th>
+                            <th>Total Berat (kg)</th>
+                            <th>Total Poin</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rekapData">
+                        <tr>
+                            <td colspan="3" style="text-align: center; color: #666;">Belum ada data untuk direkap</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

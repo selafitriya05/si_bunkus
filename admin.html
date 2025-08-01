@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SI BUNKUS - Dashboard Admin</title>
+    <link rel="stylesheet" href="style/main.css">
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-content">
+            <div class="logo-header">
+                <div class="logo-icon">♻️</div>
+                <div>
+                    <h1>SI BUNKUS</h1>
+                    <p>Sistem Informasi Bank Sampah - Admin Panel</p>
+                </div>
+            </div>
+            <div class="user-info">
+                <div class="user-name" id="userName">Admin</div>
+                <div class="user-bidang" id="userBidang">Administrator</div>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Admin Stats Overview -->
+        <div class="admin-overview">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="adminTotalBerat">0.0</div>
+                    <div class="stat-label">Total Berat (kg)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="adminTotalPoin">0.0</div>
+                    <div class="stat-label">Total Poin</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="adminTotalUser">0</div>
+                    <div class="stat-label">Total User</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="adminTotalSetor">0</div>
+                    <div class="stat-label">Total Setoran</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="pendingCount">0</div>
+                    <div class="stat-label">Menunggu Persetujuan</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <div class="nav-menu">
+            <div class="nav-item active" onclick="showAdminSection('laporan')">📊 Laporan/Rekap Bulanan</div>
+            <div class="nav-item" onclick="showAdminSection('riwayat')">📋 Riwayat</div>
+            <div class="nav-item" onclick="showAdminSection('tinjau')">🔍 Tinjau Setoran</div>
+            <div class="nav-item" onclick="showAdminSection('ranking')">🏆 Ranking</div>
+        </div>
+
+        <!-- Laporan/Rekap Bulanan Section -->
+        <div id="laporan" class="content-section active">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <div class="section-icon">📊</div>
+                    Laporan & Rekap Bulanan
+                </h2>
+                <div class="section-actions">
+                    <select id="filterBulan" onchange="filterByMonth()">
+                        <option value="">Semua Bulan</option>
+                        <option value="01">Januari</option>
+                        <option value="02">Februari</option>
+                        <option value="03">Maret</option>
+                        <option value="04">April</option>
+                        <option value="05">Mei</option>
+                        <option value="06">Juni</option>
+                        <option value="07">Juli</option>
+                        <option value="08">Agustus</option>
+                        <option value="09">September</option>
+                        <option value="10">Oktober</option>
+                        <option value="11">November</option>
+                        <option value="12">Desember</option>
+                    </select>
+                    <button class="export-btn" onclick="exportToExcel()">📥 Download Excel</button>
+                </div>
+            </div>
+
+            <!-- Rekap Per Bidang -->
+            <div class="report-section">
+                <h3 class="report-title">Rekap Per Bidang</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Bidang</th>
+                                <th>Jumlah User</th>
+                                <th>Total Setoran</th>
+                                <th>Total Berat (kg)</th>
+                                <th>Total Poin</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rekapBidangData">
+                            <tr>
+                                <td colspan="5" style="text-align: center; color: #666;">Belum ada data</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Rekap Per Jenis Sampah -->
+            <div class="report-section">
+                <h3 class="report-title">Rekap Per Jenis Sampah</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Jenis Sampah</th>
+                                <th>Total Setoran</th>
+                                <th>Total Berat (kg)</th>
+                                <th>Total Poin</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rekapJenisData">
+                            <tr>
+                                <td colspan="4" style="text-align: center; color: #666;">Belum ada data</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Riwayat Section -->
+        <div id="riwayat" class="content-section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <div class="section-icon">📋</div>
+                    Riwayat Semua Setoran
+                </h2>
+                <div class="section-actions">
+                    <input type="text" id="searchRiwayat" placeholder="Cari nama user..." onkeyup="searchRiwayat()">
+                </div>
+            </div>
+            
+            <div class="table-container">
+                <table id="allDataTable">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama</th>
+                            <th>Bidang</th>
+                            <th>Tanggal</th>
+                            <th>Jenis Sampah</th>
+                            <th>Berat (kg)</th>
+                            <th>Poin</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="allDataBody">
+                        <tr>
+                            <td colspan="8" style="text-align: center; color: #666;">Belum ada data</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Tinjau Setoran Section -->
+        <div id="tinjau" class="content-section">
+            <h2 class="section-title">
+                <div class="section-icon">🔍</div>
+                Tinjau Setoran
+            </h2>
+            
+            <div class="pending-notifications" id="pendingNotifications">
+                <!-- Notifikasi setoran pending akan ditampilkan di sini -->
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tanggal Submit</th>
+                            <th>Nama</th>
+                            <th>Bidang</th>
+                            <th>Tanggal Setor</th>
+                            <th>Jenis Sampah</th>
+                            <th>Berat (kg)</th>
+                            <th>Poin</th>
+                            <th>Foto</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pendingData">
+                        <tr>
+                            <td colspan="9" style="text-align: center; color: #666;">Tidak ada setoran yang menunggu persetujuan</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Ranking Section -->
+        <div id="ranking" class="content-section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <div class="section-icon">🏆</div>
+                    Ranking Poin Tertinggi
+                </h2>
+                <div class="section-actions">
+                    <select id="filterRankingBulan" onchange="filterRankingByMonth()">
+                        <option value="">Semua Waktu</option>
+                        <option value="01">Januari</option>
+                        <option value="02">Februari</option>
+                        <option value="03">Maret</option>
+                        <option value="04">April</option>
+                        <option value="05">Mei</option>
+                        <option value="06">Juni</option>
+                        <option value="07">Juli</option>
+                        <option value="08">Agustus</option>
+                        <option value="09">September</option>
+                        <option value="10">Oktober</option>
+                        <option value="11">November</option>
+                        <option value="12">Desember</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Top 3 Podium -->
+            <div class="podium-container">
+                <div class="podium-item second-place" id="secondPlace">
+                    <div class="podium-medal">🥈</div>
+                    <div class="podium-name">-</div>
+                    <div class="podium-points">0 poin</div>
+                    <div class="podium-bidang">-</div>
+                </div>
+                <div class="podium-item first-place" id="firstPlace">
+                    <div class="podium-medal">🥇</div>
+                    <div class="podium-name">-</div>
+                    <div class="podium-points">0 poin</div>
+                    <div class="podium-bidang">-</div>
+                </div>
+                <div class="podium-item third-place" id="thirdPlace">
+                    <div class="podium-medal">🥉</div>
+                    <div class="podium-name">-</div>
+                    <div class="podium-points">0 poin</div>
+                    <div class="podium-bidang">-</div>
+                </div>
+            </div>
+
+            <!-- Full Ranking Table -->
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ranking</th>
+                            <th>Nama</th>
+                            <th>Bidang</th>
+                            <th>Total Setoran</th>
+                            <th>Total Berat (kg)</th>
+                            <th>Total Poin</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rankingData">
+                        <tr>
+                            <td colspan="6" style="text-align: center; color: #666;">Belum ada data ranking</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

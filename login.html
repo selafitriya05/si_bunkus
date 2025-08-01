@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SI BUNKUS - Login</title>
+    <link rel="stylesheet" href="style/main.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="logo-section">
+                <div class="logo"></div>
+                <h1 class="app-title">SI BUNKUS</h1>
+                <p class="app-subtitle">Sistem Informasi Bank Sampah</p>
+                <p class="motivational-text">"Sampah adalah Emas yang Terbuang, Mari Wujudkan Lingkungan Bersih"</p>
+            </div>
+
+            <form id="loginForm" action="api/login.php" method="POST">
+                <div class="form-group">
+                    <label for="nama">Nama Lengkap</label>
+                    <input type="text" id="nama" name="nama" required placeholder="Masukkan nama lengkap">
+                </div>
+
+                <div class="form-group">
+                    <label for="bidang">Seksi / Bidang</label>
+                    <select id="bidang" name="bidang" required>
+                        <option value="">-- Pilih Seksi/Bidang --</option>
+                        <option value="Kesehatan Lingkungan">Kesehatan Lingkungan</option>
+                        <option value="IFK">IFK</option>
+                        <option value="SEKDIN">SEKDIN</option>
+                        <option value="KADIN">KADIN</option>
+                        <option value="P2PM">P2PM</option>
+                        <option value="KABID Kesmas">KABID Kesmas</option>
+                        <option value="KABID P2">KABID P2</option>
+                        <option value="KABID SDK Yankes">KABID SDK Yankes</option>
+                        <option value="SDMK">SDMK</option>
+                        <option value="Survailans dan Imunisasi">Survailans dan Imunisasi</option>
+                        <option value="Kesga Gizi">Kesga Gizi</option>
+                        <option value="Promkes">Promkes</option>
+                        <option value="Labkes">Labkes</option>
+                        <option value="P2PTM">P2PTM</option>
+                        <option value="Yankes">Yankes</option>
+                        <option value="Umpeg">Umpeg</option>
+                        <option value="Farmalkes">Farmalkes</option>
+                        <option value="Admin">Admin</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="login-btn">Masuk ke SI BUNKUS</button>
+            </form>
+
+            <p class="footer-text">
+                © 2024 SI BUNKUS - Sistem Informasi Bank Sampah<br>
+                Dinas Kesehatan
+            </p>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
